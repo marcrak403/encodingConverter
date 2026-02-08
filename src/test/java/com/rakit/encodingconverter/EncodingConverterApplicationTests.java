@@ -26,7 +26,6 @@ class EncodingConverterApplicationTests {
         
         Assertions.assertEquals(polishText, result);
         
-        // Weryfikacja długości - ważne dla wykrycia problemu z array()
         Assertions.assertTrue(utf8Bytes.length > iso88592Bytes.length,
                 "UTF-8 bytes should be longer than ISO-8859-2 bytes");
     }
