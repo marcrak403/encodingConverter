@@ -31,9 +31,11 @@ public class EncodingConversionEndpoint {
         
         byte[] fileContentUtf8 = conversionService.convertToUTF8(fileContent);
         
-        String xmlContent = new String(fileContentUtf8, StandardCharsets.UTF_8);
-        xmlContent = xmlContent.replace("encoding=\"ISO-8859-2\"", "encoding=\"UTF-8\"");
-        fileContentUtf8 = xmlContent.getBytes(StandardCharsets.UTF_8);
+        String contentString = new String(fileContentUtf8, StandardCharsets.UTF_8);
+        if (contentString.trim().startsWith("<?xml")) {
+            contentString = contentString.replaceAll("(?i)encoding\\s*=\\s*['\"]ISO-8859-2['\"]", "encoding=\"UTF-8\"");
+            fileContentUtf8 = contentString.getBytes(StandardCharsets.UTF_8);
+        }
         
         var responseFile = objectFactory.createFileType();
         responseFile.setFileName(fileName);
